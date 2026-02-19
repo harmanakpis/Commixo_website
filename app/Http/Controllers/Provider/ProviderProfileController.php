@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ProviderGallery;
 class ProviderProfileController extends Controller
-{
+{ 
     public function edit()
     {
         $provider = Auth::user();

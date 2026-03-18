@@ -121,4 +121,34 @@ class ProviderController extends Controller
             ->route('admin.providers.index')
             ->with('success', 'Provider deleted successfully.');
     }
+
+    public function approve($id)
+    {
+        $provider = User::findOrFail($id);
+
+        $provider->status = 'active';
+        $provider->save();
+
+        return back()->with('success','Provider approved');
+    }
+
+    public function reject($id)
+    {
+        $provider = User::findOrFail($id);
+
+        $provider->status = 'rejected';
+        $provider->save();
+
+        return back()->with('success','Provider rejected');
+    }
+
+    public function suspend($id)
+    {
+        $provider = User::findOrFail($id);
+
+        $provider->status = 'suspended';
+        $provider->save();
+
+        return back()->with('success','Provider suspended');
+    }
 }

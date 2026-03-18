@@ -72,4 +72,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(ProviderDocument::class);
     }
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class,'provider_id');
+    }
 }

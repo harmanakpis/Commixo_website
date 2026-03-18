@@ -29,6 +29,7 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Joined</th>
+                            <th>Status</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -41,8 +42,40 @@
                                 </td>
                                 <td>{{ $provider->email }}</td>
                                 <td>{{ $provider->created_at->format('d M Y') }}</td>
+                                <td>
+                                    <span class="badge 
+                                        @if($provider->status=='active') bg-success
+                                        @elseif($provider->status=='pending') bg-warning
+                                        @else bg-danger
+                                        @endif">
+                                        {{ ucfirst($provider->status) }}
+                                    </span>
+                                </td>
+
                                 <td class="text-end">
 
+                                @if($provider->status == 'pending')
+
+                                <a href="{{ route('admin.providers.approve',$provider->id) }}"
+                                class="btn btn-sm btn-success">
+                                Approve
+                                </a>
+
+                                <a href="{{ route('admin.providers.reject',$provider->id) }}"
+                                class="btn btn-sm btn-danger">
+                                Reject
+                                </a>
+
+                                @endif
+
+                                @if($provider->status == 'active')
+
+                                <a href="{{ route('admin.providers.suspend',$provider->id) }}"
+                                class="btn btn-sm btn-warning">
+                                Suspend
+                                </a>
+
+                                @endif
                                     <a href="{{ route('admin.providers.show', $provider->id) }}"
                                        class="btn btn-sm btn-outline-info">
                                         View

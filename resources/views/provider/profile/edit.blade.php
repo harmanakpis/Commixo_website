@@ -23,7 +23,7 @@
                     <input type="text"
                            name="name"
                            class="form-control"
-                           value="{{ auth()->user()->name }}">
+                           value="{{ auth()->user()->name }}" required>
                 </div>
                    <!-- Email -->
                 <div class="col-md-6 mb-3">
@@ -31,7 +31,7 @@
                     <input type="email"
                            name="email"
                            class="form-control"
-                           value="{{ auth()->user()->email }}">
+                           value="{{ auth()->user()->email }}" required>
                 </div>   
                 <!-- Business Name -->
                 <div class="col-md-6 mb-3">
@@ -39,7 +39,7 @@
                     <input type="text"
                            name="business_name"
                            class="form-control"
-                           value="{{ auth()->user()->business_name }}">
+                           value="{{ auth()->user()->business_name }}" required>
                 </div>
 
                 <!-- Phone -->
@@ -62,7 +62,7 @@
                     <input type="text"
                         name="whatsapp"
                         class="form-control"
-                        value="{{ auth()->user()->whatsapp }}">
+                        value="{{ auth()->user()->whatsapp }}" required>
                 </div>
                <div class="col-md-6 mb-3">
                 <label class="form-label">Available Days</label>
@@ -70,7 +70,7 @@
                     name="available_days"
                     class="form-control"
                     placeholder="Mon-Sat"
-                    value="{{ auth()->user()->available_days }}">
+                    value="{{ auth()->user()->available_days }}" required>
             </div>
 
             <div class="col-md-6 mb-3">
@@ -79,14 +79,14 @@
                     name="working_hours"
                     class="form-control"
                     placeholder="9AM - 6PM"
-                    value="{{ auth()->user()->working_hours }}">
+                    value="{{ auth()->user()->working_hours }}" required>
             </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label">City</label>
                     <input type="text"
                            name="city"
                            class="form-control"
-                           value="{{ auth()->user()->city }}">
+                           value="{{ auth()->user()->city }}" required>
                 </div>
 
                 <!-- Postal Code -->
@@ -95,7 +95,7 @@
                     <input type="text"
                            name="postal_code"
                            class="form-control"
-                           value="{{ auth()->user()->postal_code }}">
+                           value="{{ auth()->user()->postal_code }}" required>
                 </div>
 
                 <!-- Experience -->
@@ -104,13 +104,13 @@
                     <input type="number"
                            name="experience"
                            class="form-control"
-                           value="{{ auth()->user()->experience }}">
+                           value="{{ auth()->user()->experience }}" required>
                 </div>
 
                 <!-- Pricing Type -->
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Pricing Type</label>
-                    <select name="pricing_type" class="form-control">
+                    <select name="pricing_type" class="form-control" required>
                         <option value="">Select</option>
                         <option value="hourly" {{ auth()->user()->pricing_type == 'hourly' ? 'selected' : '' }}>Hourly</option>
                         <option value="fixed" {{ auth()->user()->pricing_type == 'fixed' ? 'selected' : '' }}>Fixed</option>
@@ -122,7 +122,7 @@
 
                 <select name="categories[]"
                         class="form-control"
-                        multiple>
+                        multiple required>
 
                     @foreach($categories ?? [] as $category)
 

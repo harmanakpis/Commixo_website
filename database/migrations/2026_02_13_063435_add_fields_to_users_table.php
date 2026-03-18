@@ -22,7 +22,7 @@ return new class extends Migration
             $table->text('short_description')->nullable();
             $table->integer('experience')->nullable();
             $table->string('profile_photo')->nullable();
-            $table->enum('status', ['active','pending','suspended'])->default('pending');
+            $table->enum('status', ['active','pending','suspended','rejected'])->default('pending');
         });
     }
 

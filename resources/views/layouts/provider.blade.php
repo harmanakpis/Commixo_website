@@ -29,16 +29,16 @@
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a class="nav-link text-white d-flex justify-content-between align-items-center"
+                    <!-- <a class="nav-link text-white d-flex justify-content-between align-items-center"
                     data-bs-toggle="collapse"
                     href="#profileMenu"
                     role="button"
                     aria-expanded="false">
                         <span><i class="bi bi-person me-2"></i> Profile</span>
                         <i class="bi bi-chevron-down"></i>
-                    </a>
+                    </a> -->
 
-                    <div class="collapse {{ request()->routeIs('provider.profile.*') || request()->routeIs('provider.gallery.*')|| request()->routeIs('provider.documents') ? 'show' : '' }}"  id="profileMenu">
+                    <!-- <div class="collapse {{ request()->routeIs('provider.profile.*') || request()->routeIs('provider.gallery.*')|| request()->routeIs('provider.documents') ? 'show' : '' }}"  id="profileMenu">
                         <ul class="nav flex-column ms-3">
 
                             <li class="nav-item">
@@ -62,7 +62,14 @@
                             </li>
 
                         </ul>
-                    </div>
+                    </div> -->
+
+                <li class="nav-item mb-2">
+                    <a href="{{ route('provider.profile.edit') }}"
+                    class="nav-link text-white {{ request()->routeIs('provider.profile.edit') ? 'active bg-dark' : '' }}">
+                        <i class="bi bi-person me-2"></i>
+                       Profile
+                    </a>    
                 </li>
 
                 <li class="nav-item mb-2">
@@ -74,13 +81,30 @@
                 </li>
 
                 <li class="nav-item mb-2">
+                     <a class="nav-link text-white {{ request()->routeIs('provider.gallery.index') ? 'active bg-dark' : '' }}"
+                                href="{{ route('provider.gallery.index') }}">
+                                <i class="bi bi-images me-2"></i>
+                                Upload Gallery
+                                </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white {{ request()->routeIs('provider.documents') ? 'active bg-dark' : '' }}"
+                                href="{{ route('provider.documents') }}"> <i class="bi bi-file-earmark-text me-2"></i>Documents  </a>
+                </li>
+                 <li class="nav-item mb-2">
                     <a href="#"
                     class="nav-link text-white">
-                        <i class="bi bi-images me-2"></i>
-                        Gallery
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Bookings
                     </a>
                 </li>
-
+                <li class="nav-item mb-2">
+                    <a href="#"
+                    class="nav-link text-white">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        Messages
+                    </a>
+                </li>
                 <li class="nav-item mt-4">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

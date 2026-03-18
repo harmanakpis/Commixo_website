@@ -18,10 +18,9 @@
     @include('layouts.navigation')
 
     <main class="py-4">
-        <div class="container">
             {{ $slot ?? '' }}
             @yield('content')
-        </div>
+        
     </main>
 </body>
 </html>

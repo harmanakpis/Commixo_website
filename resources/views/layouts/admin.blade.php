@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <title>Admin Panel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        .sidebar-nav .nav-link {
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.2s;
+        }
+
+        .sidebar-nav .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sidebar-nav .nav-link i {
+            font-size: 16px;
+        }
+</style>
 </head>
 <body>
 
@@ -15,34 +31,77 @@
 
             <h5 class="mb-4 fw-bold">Admin Panel</h5>
 
-            <ul class="nav nav-pills flex-column">
+            <ul class="nav nav-pills flex-column sidebar-nav">
 
+                <!-- DASHBOARD -->
                 <li class="nav-item mb-2">
                     <a href="{{ route('admin.dashboard') }}"
                     class="nav-link text-white {{ request()->routeIs('admin.dashboard') ? 'active bg-secondary' : '' }}">
-                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Dashboard
                     </a>
                 </li>
 
-                <li class="nav-item mb-2">
-                    <a href="{{ route('admin.providers.index') }}"
-                    class="nav-link text-white {{ request()->routeIs('admin.providers.*') ? 'active bg-secondary' : '' }}">
-                        <i class="bi bi-people me-2"></i> Providers
-                    </a>
+
+                <!-- MANAGEMENT TITLE -->
+                <li class="nav-item mt-3 text-uppercase text-light  small px-3">
+                    Management
                 </li>
 
+
+                <!-- Categories -->
                 <li class="nav-item mb-2">
                     <a href="{{ route('admin.categories.index') }}"
                     class="nav-link text-white {{ request()->routeIs('admin.categories.*') ? 'active bg-secondary' : '' }}">
-                        <i class="bi bi-tags me-2"></i> Categories
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        Categories
                     </a>
                 </li>
 
-                <li class="nav-item mt-4">
+
+                <!-- Providers -->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.providers.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.providers.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-person-badge me-2"></i>
+                        Providers
+                    </a>
+                </li>
+
+
+                <!-- BOOKINGS -->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.bookings.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.bookings.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Bookings
+                    </a>
+                </li>
+
+
+                <!-- DOCUMENTS APPROVAL -->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.documents.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.documents.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-shield-check me-2"></i>
+                        Documents Approval
+                    </a>
+                </li>
+
+
+                <!-- SETTINGS TITLE -->
+                <li class="nav-item mt-4 text-uppercase  small px-3">
+                    Account
+                </li>
+
+
+                <!-- LOGOUT -->
+                <li class="nav-item mt-2 px-3">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="btn btn-danger btn-sm w-100">
-                            <i class="bi bi-box-arrow-right me-1"></i> Logout
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            Logout
                         </button>
                     </form>
                 </li>

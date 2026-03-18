@@ -8,3 +8,119 @@
 .admin-sidebar {
     background: #0b3c5d;
 }
+
+/* HERO */
+.hero-section {
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    padding: 100px 0;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+/* CATEGORY */
+.service-icon {
+    font-size: 35px;
+    color: #4e73df;
+}
+
+.service-card {
+    border: 0;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* PROVIDERS */
+.provider-card {
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.provider-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.provider-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* HOW IT WORKS FULL WIDTH */
+.how-it-works {
+    width: 100%;
+    margin: 0;
+}
+
+.how-bg {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    padding: 80px 0;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+/* TITLE */
+.section-title {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+/* CARDS */
+.how-card {
+    padding: 35px;
+    border-radius: 18px;
+    color: #fff;
+}
+
+/* COLORS */
+.customer {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+.provider {
+    background: linear-gradient(135deg, #16a34a, #166534);
+}
+
+/* STEPS */
+.step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.step:not(:last-child) {
+    border-bottom: 1px dashed rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+}
+
+.step-icon {
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+.step p {
+    margin: 0;
+    color: rgba(255,255,255,0.95);
+}
+.service-card .card-body {
+    flex: 1 1 auto;
+    padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+    color: var(--bs-card-color);
+    background-color: #fff;
+    border: 2px solid #75b798;
+    border-radius: 7px;
+}

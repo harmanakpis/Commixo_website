@@ -25,15 +25,19 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
+// dd($request->user());
         $request->session()->regenerate();
 
         if (auth()->user()->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
-
-        return redirect()->route('provider.dashboard');
-        // return redirect()->intended(route('dashboard', absolute: false));
+        if (auth()->user()->role === 'provider') {
+            return redirect('/provider/dashboard');
+        }
+        if (auth()->user()->role === 'customer') {
+            return redirect('/'); // homepage or customer dashboard
+        }
+        return redirect()->intended('/'); // fallback
     }
 
     /**

@@ -11,16 +11,13 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::with('children')
-            ->whereNull('parent_id')
-            ->paginate(10);
+       $categories = Category::latest()->paginate(10);
 
         return view('admin.categories.index', compact('categories'));
     }
      public function create()
     {
-        $parents = Category::whereNull('parent_id')->get();
-        return view('admin.categories.create', compact('parents'));
+        return view('admin.categories.create');
     }
 
     public function store(Request $request)
@@ -29,30 +26,28 @@ class CategoryController extends Controller
             'name' => 'required|string|max:255',
         ]);
 
-          Category::create([
-                'name'      => $request->name,
-                'slug'      => Str::slug($request->name), // ⭐ AUTO SLUG
-                'parent_id' => $request->parent_id,
-                'icon'      => $request->icon,
-                'status'    => $request->status ?? 1
-            ]);
-
+        Category::create([
+            'name'   => $request->name,
+            'slug'   => Str::slug($request->name),
+            'icon'   => $request->icon,
+            'class'  => $request->class,
+            'status' => $request->status ?? 1
+        ]);
         return redirect()->route('admin.categories.index')
             ->with('success','Category created successfully');
     }
 
     public function edit(Category $category)
     {
-        $parents = Category::whereNull('parent_id')->get();
-        return view('admin.categories.edit', compact('category','parents'));
+       return view('admin.categories.edit', compact('category'));
     }
 
     public function update(Request $request, Category $category)
     {
-        $category->update([
-            'name' => $request->name,
-            'parent_id' => $request->parent_id,
-            'icon' => $request->icon,
+            $category->update([
+            'name'   => $request->name,
+            'icon'   => $request->icon,
+            'class'  => $request->class,
             'status' => $request->status ?? 1,
         ]);
 
@@ -64,5 +59,27 @@ class CategoryController extends Controller
     {
         $category->delete();
         return back()->with('success','Deleted successfully');
+    }
+
+
+     public function pricing()
+    {
+        // $categories = Category::whereNull('parent_id')->get();
+         $categories = Category::latest()->get();
+
+        return view('admin.categories.pricing', compact('categories'));
+    }
+
+    // 💾 Update price
+    public function updatePricing(Request $request)
+    {
+        foreach ($request->prices as $id => $price) {
+
+            Category::where('id', $id)->update([
+                'default_price' => $price
+            ]);
+        }
+
+        return back()->with('success', '✅ Prices updated successfully!');
     }
 }

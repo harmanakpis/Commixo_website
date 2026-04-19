@@ -13,9 +13,15 @@ class Booking extends Model
         'category_id',
         'provider_id',
         'booking_date',
+        'notes',
+        'service_name',
         'status'
     ];
 
+      public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
     // Provider relation
     public function provider()
     {

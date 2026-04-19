@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Provider Panel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 </head>
 <body>
 
@@ -73,10 +74,10 @@
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a href="#"
+                    <a href="{{ route('provider.jobs') }}"
                     class="nav-link text-white">
                         <i class="bi bi-briefcase me-2"></i>
-                        My Services
+                        Jobs
                     </a>
                 </li>
 
@@ -90,13 +91,6 @@
                 <li class="nav-item mb-2">
                     <a class="nav-link text-white {{ request()->routeIs('provider.documents') ? 'active bg-dark' : '' }}"
                                 href="{{ route('provider.documents') }}"> <i class="bi bi-file-earmark-text me-2"></i>Documents  </a>
-                </li>
-                 <li class="nav-item mb-2">
-                    <a href="#"
-                    class="nav-link text-white">
-                        <i class="bi bi-calendar-check me-2"></i>
-                        Bookings
-                    </a>
                 </li>
                 <li class="nav-item mb-2">
                     <a href="#"
@@ -132,18 +126,21 @@
 
                     <!-- Right -->
                     <div class="d-flex align-items-center">
-
+                         <a href="{{ url('/') }}" target="_blank" class="btn btn-primary me-3">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>
+                            Visit Website
+                        </a>   
                         <input type="text"
                             class="form-control me-3"
                             placeholder="Search..."
                             style="width:200px;">
 
-                        <button class="btn btn-light me-3 position-relative">
+                        <!-- <button class="btn btn-light me-3 position-relative">
                             <i class="bi bi-bell"></i>
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                 3
                             </span>
-                        </button>
+                        </button> -->
 
                         <div class="dropdown">
                             <button class="btn btn-light dropdown-toggle"
@@ -179,6 +176,6 @@
 
     </div>
 </div>
-
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </body>
 </html>

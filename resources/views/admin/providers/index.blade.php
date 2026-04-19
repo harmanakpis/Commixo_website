@@ -29,7 +29,10 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Joined</th>
+                            <th>Location</th>
                             <th>Status</th>
+                            <th>View</th>
+                            <th>Bookings</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -42,6 +45,7 @@
                                 </td>
                                 <td>{{ $provider->email }}</td>
                                 <td>{{ $provider->created_at->format('d M Y') }}</td>
+                                <td>{{ $provider->city }}</td>
                                 <td>
                                     <span class="badge 
                                         @if($provider->status=='active') bg-success
@@ -51,7 +55,23 @@
                                         {{ ucfirst($provider->status) }}
                                     </span>
                                 </td>
+                            <td>
+                                <span class="badge bg-light text-dark">
+                                    👁️ {{ $provider->total_views }}
+                                </span>
+                            </td>
+                                <td>
+                                    <div>
+                                        <span class="badge bg-primary">
+                                            📅 {{ $provider->bookings_count }}
+                                        </span>
 
+                                        <div class="small text-muted mt-1">
+                                            ✔ {{ $provider->completed_bookings }} |
+                                            ⏳ {{ $provider->pending_bookings }}
+                                        </div>
+                                    </div>
+                                </td>
                                 <td class="text-end">
 
                                 @if($provider->status == 'pending')
@@ -76,6 +96,7 @@
                                 </a>
 
                                 @endif
+                                
                                     <a href="{{ route('admin.providers.show', $provider->id) }}"
                                        class="btn btn-sm btn-outline-info">
                                         View

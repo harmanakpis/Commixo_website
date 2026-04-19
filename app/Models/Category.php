@@ -9,15 +9,20 @@ class Category extends Model
     protected $fillable = [
         'name',
         'slug',
-        'parent_id',
         'icon',
-        'status'
+        'status',
+        'class',
+        'default_price'
     ];
 
     // 🔥 Parent Category
     public function parent()
     {
         return $this->belongsTo(Category::class, 'parent_id');
+    }
+      public function services()
+    {
+        return $this->hasMany(Service::class);
     }
 
     // 🔥 Child Categories
@@ -28,5 +33,10 @@ class Category extends Model
     public function bookings()
     {
         return $this->hasMany(Booking::class);
+    }
+    
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'category_user', 'category_id', 'user_id');
     }
 }

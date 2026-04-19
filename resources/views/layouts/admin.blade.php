@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Admin Panel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <style>
         .sidebar-nav .nav-link {
     padding: 10px 15px;
@@ -18,6 +18,11 @@
 
         .sidebar-nav .nav-link i {
             font-size: 16px;
+        }
+        .ck-editor__editable {
+            min-height: 300px;
+            max-height: 500px;
+            margin-bottom: 20px;
         }
 </style>
 </head>
@@ -57,7 +62,20 @@
                         Categories
                     </a>
                 </li>
-
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.category.pricing') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.category.pricing') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        Category Pricing
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.services.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.services.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        Services
+                    </a>
+                </li>
 
                 <!-- Providers -->
                 <li class="nav-item mb-2">
@@ -67,31 +85,50 @@
                         Providers
                     </a>
                 </li>
-
+                  <!--BLOGS-->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.blogs') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.pages.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Blogs
+                    </a>
+                </li>   
 
                 <!-- BOOKINGS -->
-                <li class="nav-item mb-2">
-                    <a href="{{ route('admin.bookings.index') }}"
-                    class="nav-link text-white {{ request()->routeIs('admin.bookings.*') ? 'active bg-secondary' : '' }}">
-                        <i class="bi bi-calendar-check me-2"></i>
-                        Bookings
-                    </a>
-                </li>
+              
 
 
                 <!-- DOCUMENTS APPROVAL -->
-                <li class="nav-item mb-2">
+                <!-- <li class="nav-item mb-2">
                     <a href="{{ route('admin.documents.index') }}"
                     class="nav-link text-white {{ request()->routeIs('admin.documents.*') ? 'active bg-secondary' : '' }}">
                         <i class="bi bi-shield-check me-2"></i>
                         Documents Approval
                     </a>
-                </li>
+                </li> -->
 
 
                 <!-- SETTINGS TITLE -->
                 <li class="nav-item mt-4 text-uppercase  small px-3">
                     Account
+                </li>
+                <!--PAGES-->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.pages.index') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.pages.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Pages
+                    </a>
+                </li>
+
+               
+                <!-- SETTINGS -->
+                <li class="nav-item mb-2">
+                    <a href="{{ route('admin.settings') }}"
+                    class="nav-link text-white {{ request()->routeIs('admin.settings.*') ? 'active bg-secondary' : '' }}">
+                        <i class="bi bi-gear me-2"></i>
+                        Settings    
+                    </a>
                 </li>
 
 
@@ -123,18 +160,22 @@
 
             <!-- Right -->
             <div class="d-flex align-items-center">
-
+                   <!-- ✅ Visit Website Button -->
+                <a href="{{ url('/') }}" target="_blank" class="btn btn-primary me-3">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>
+                    Visit Website
+                </a>
                 <input type="text"
                        class="form-control me-3"
                        placeholder="Search..."
                        style="width:200px;">
 
-                <button class="btn btn-light me-3 position-relative">
+                <!-- <button class="btn btn-light me-3 position-relative">
                     <i class="bi bi-bell"></i>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                         3
                     </span>
-                </button>
+                </button> -->
 
                 <div class="dropdown">
                     <button class="btn btn-light dropdown-toggle"
@@ -172,6 +213,15 @@
 </div>
     </div>
 </div>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
 
+<script>
+    ClassicEditor
+        .create(document.querySelector('#editor'))
+        .catch(error => {
+            console.error(error);
+        });
+</script>
 </body>
 </html>

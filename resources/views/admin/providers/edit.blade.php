@@ -57,16 +57,26 @@
                         </div>
 
                         <div class="mb-3">
-                            <label>Categories</label>
-                            <select name="categories[]"
+                            <label>Services</label>
+                            <select name="services[]"
                                     class="form-select"
                                     multiple>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}"
-                                        {{ $provider->categories->contains($category->id) ? 'selected' : '' }}>
-                                        {{ $category->name }}
-                                    </option>
+                               @foreach($services->groupBy('category.name') as $category => $items)
+
+                                <h5>{{ $category }}</h5>
+
+                                @foreach($items as $service)
+                                    <label>
+                                        <input type="checkbox" 
+                                            name="services[]" 
+                                            value="{{ $service->id }}"
+                                            {{ $provider->services->contains($service->id) ? 'checked' : '' }}>
+                                        
+                                        {{ $service->name }} (${{ $service->price }})
+                                    </label>
                                 @endforeach
+
+                            @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
@@ -74,7 +84,7 @@
 
                             @if($provider->profile_photo)
                                 <div class="mb-2">
-                                    <img src="{{ asset('storage/' . $provider->profile_photo) }}"
+                                    <img src="{{ asset($provider->profile_photo) }}"
                                         width="100"
                                         class="rounded-circle">
                                 </div>

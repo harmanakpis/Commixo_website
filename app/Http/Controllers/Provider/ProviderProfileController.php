@@ -5,22 +5,23 @@ namespace App\Http\Controllers\Provider;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\UserJobs;
+use App\Models\Service;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ProviderGallery;
+use Illuminate\Support\Facades\File;
 class ProviderProfileController extends Controller
 { 
     public function edit()
     {
         $provider = Auth::user();
-
-         $categories = Category::whereNull('parent_id')
-                    ->with('children')
-                    ->get();
-        return view('provider.profile.edit',
-            compact('provider','categories')
-        );
+        $services = Service::with('category')
+        ->where('status', 1)
+        ->get();
+        $provider->load('services');
+        return view('provider.profile.edit', compact('provider', 'services'));
     }
 
     public function update(Request $request)
@@ -43,14 +44,20 @@ class ProviderProfileController extends Controller
         // Photo Upload
         if ($request->hasFile('profile_photo')) {
 
-            if ($provider->profile_photo) {
-                Storage::delete('public/' . $provider->profile_photo);
-            }
+                $file = $request->file('profile_photo');
 
-            $path = $request->file('profile_photo')
-                ->store('providers', 'public');
+    $destinationPath = $_SERVER['DOCUMENT_ROOT'] . '/uploads/providers';
 
-            $provider->profile_photo = $path;
+    if (!File::exists($destinationPath)) {
+        File::makeDirectory($destinationPath, 0755, true);
+    }
+
+    $filename = time() . '_' . $file->getClientOriginalName();
+
+    $file->move($destinationPath, $filename);
+
+    $provider->profile_photo = 'uploads/providers/' . $filename;
+    $provider->save();
         }
 
         // Photo Gallery
@@ -71,11 +78,11 @@ class ProviderProfileController extends Controller
         if ($request->filled('password')) {
             $provider->password = Hash::make($request->password);
         }
-
+//  dd($request);
         $provider->save();
-        if($request->has('categories')) {
-            $provider->categories()
-                ->sync($request->categories);
+        if($request->has('services')) {
+             // 🔥 Sync services
+             $provider->services()->sync($request->services ?? []);
         }
         return back()->with('success', 'Profile updated successfully.');
     }
@@ -91,5 +98,17 @@ class ProviderProfileController extends Controller
         $gallery->delete();
 
         return back()->with('success', 'Image deleted.');
+    }
+    public function jobList()
+    {
+        $provider = auth()->user();
+
+        $jobs = UserJobs::with(['user', 'service']) // 👈 IMPORTANT
+        ->whereHas('service', function ($q) use ($provider) {
+            $q->whereIn('id', $provider->services->pluck('id'));
+        })
+        ->latest()
+        ->get();
+        return view('provider.jobs', compact('jobs'));
     }
 }

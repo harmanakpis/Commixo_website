@@ -8,7 +8,7 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-
+use App\Models\Service;
 class ProviderController extends Controller
 {
     /**
@@ -17,9 +17,16 @@ class ProviderController extends Controller
     public function index()
     {
         $providers = User::where('role', 'provider')
-            ->latest()
-            ->paginate(10);
-
+    ->withCount(['views as total_views', 'bookings',
+        'bookings as completed_bookings' => function ($q) {
+            $q->where('status', 'completed');
+        },
+        'bookings as pending_bookings' => function ($q) {
+            $q->where('status', 'pending');
+        }])
+    ->latest()
+    ->paginate(10);
+        
         return view('admin.providers.index', compact('providers'));
     }
 
@@ -29,10 +36,22 @@ class ProviderController extends Controller
     public function show($id)
     {
         $provider = User::where('role', 'provider')
-            ->with('categories')
+            ->with('categories')->withCount(['views',   'bookings',
+    'bookings as completed_bookings' => function ($q) {
+        $q->where('status', 'completed');
+    },
+    'bookings as pending_bookings' => function ($q) {
+        $q->where('status', 'pending');
+    }])
             ->findOrFail($id);
+        
+// Conversion
+$conversion = $provider->views_count > 0 
+    ? round(($provider->bookings_count / $provider->views_count) * 100, 2)
+    : 0;
 
-        return view('admin.providers.show', compact('provider'));
+return view('admin.providers.show', compact('provider', 'conversion'));
+        // return view('admin.providers.show', compact('provider'));
     }
 
     /**
@@ -44,10 +63,9 @@ class ProviderController extends Controller
             ->with('categories')
             ->findOrFail($id);
 
-        $categories = Category::all();
-
+        $services = Service::with('category')->get();
         return view('admin.providers.edit',
-            compact('provider', 'categories'));
+            compact('provider', 'services'));
     }
 
     /**
@@ -66,19 +84,33 @@ class ProviderController extends Controller
             'password' => 'nullable|min:6',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
-         // Upload Photo
-        if ($request->hasFile('profile_photo')) {
+       
 
-            // Delete old photo
-            if ($provider->profile_photo) {
-                Storage::delete('public/' . $provider->profile_photo);
-            }
+       if ($request->hasFile('profile_photo')) {
 
-            $path = $request->file('profile_photo')
-                ->store('providers', 'public');
+        $path = public_path('storage/providers/');
 
-            $provider->profile_photo = $path;
+        // Create folder if not exists
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
         }
+
+        // Delete old photo
+        if ($provider->profile_photo && file_exists(public_path($provider->profile_photo))) {
+            unlink(public_path($provider->profile_photo));
+        }
+
+        $file = $request->file('profile_photo');
+        $filename = time() . '_' . $file->getClientOriginalName();
+
+        // Save file in public/storage/providers
+        $file->move($path, $filename);
+
+        // Save path in DB
+        $provider->profile_photo = 'storage/providers/' . $filename;
+    }
+
+
         // Update basic info
         $provider->update([
             'name'   => $request->name,
@@ -96,10 +128,10 @@ class ProviderController extends Controller
         }
 
         // Sync categories
-        if ($request->has('categories')) {
-            $provider->categories()->sync($request->categories);
+       if ($request->has('services')) {
+            $provider->services()->sync($request->services);
         } else {
-            $provider->categories()->detach();
+            $provider->services()->detach();
         }
 
         return redirect()

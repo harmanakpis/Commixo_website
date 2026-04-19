@@ -31,11 +31,24 @@ class User extends Authenticatable
     'available_days',
     'working_hours',
     'city',
+    'latitude',
+    'longitude',
     'postal_code',
     'pricing_type',
     'short_description',
     'experience',
-    'profile_photo'
+    'profile_photo',
+    'province',
+    'address',
+    'plan',
+    'is_paid',
+    'red_seal',
+    'licensed',
+    'website',
+    'otp',
+    'otp_expires_at',
+    'is_verified_otp',
+    'is_verified'
 ];
     /**
      * The attributes that should be hidden for serialization.
@@ -60,10 +73,14 @@ class User extends Authenticatable
         ];
     }
 
+    // public function categories()
+    // {
+    //     return $this->belongsToMany(Category::class);
+    // }
     public function categories()
-    {
-        return $this->belongsToMany(Category::class);
-    }
+{
+    return $this->belongsToMany(Category::class, 'category_user', 'user_id', 'category_id');
+}
     public function galleries()
     {
         return $this->hasMany(ProviderGallery::class);
@@ -76,4 +93,17 @@ class User extends Authenticatable
     {
         return $this->hasMany(Booking::class,'provider_id');
     }
+    public function views()
+    {
+        return $this->hasMany(ProviderView::class, 'provider_id');
+    }
+    public function profile()
+    {
+        return $this->hasOne(ProviderProfile::class);
+    }
+
+   public function services()
+{
+    return $this->belongsToMany(Service::class, 'provider_services');
+}
 }

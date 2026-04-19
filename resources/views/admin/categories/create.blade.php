@@ -34,20 +34,7 @@
                        required>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Parent Category</label>
-                <select name="parent_id" class="form-select">
-                    <option value="">Main Category</option>
-                    @foreach($parents ?? [] as $parent)
-                        <option value="{{ $parent->id }}">
-                            {{ $parent->name }}
-                        </option>
-                    @endforeach
-                </select>
-                <small class="text-muted">
-                    Leave empty to create main category
-                </small>
-            </div>
+            
 
             <div class="mb-3">
                 <label class="form-label fw-semibold">Icon (optional)</label>
@@ -67,6 +54,16 @@
                     Active
                 </label>
             </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Custom Class (optional)</label>
+                    <input type="text"
+                           name="class"
+                           class="form-control"
+                           placeholder="e.g. text-danger">
+                    <small class="text-muted">
+                        Add custom CSS class for category icon
+                    </small>
+                </div>
 
             <button type="submit" class="btn btn-dark">
                 Save Category

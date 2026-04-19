@@ -7,7 +7,7 @@
 
             <div class="card shadow">
                 <div class="card-header bg-dark text-white">
-                    Provider Registration
+                    User Registration
                 </div>
 
                 <div class="card-body">
@@ -46,15 +46,6 @@
                             <label class="form-label">Confirm Password</label>
                             <input type="password" name="password_confirmation" class="form-control" required>
                         </div>
-
-                        <hr>
-
-                        <!-- Business Name -->
-                        <div class="mb-3">
-                            <label class="form-label">Business Name</label>
-                            <input type="text" name="business_name" class="form-control">
-                        </div>
-
                         <!-- Phone -->
                         <div class="mb-3">
                             <label class="form-label">Phone</label>
